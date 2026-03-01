@@ -1,0 +1,19 @@
+# Конфігурація Hazelcast для окремого запуску нод (get-started-binary).
+# Використання: hazelcast start -c hazelcast.yaml (в кожній ноді змініть port).
+hazelcast:
+  cluster-name: dev
+  network:
+    port:
+      port-count: 1
+    join:
+      multicast:
+        enabled: false
+      tcp-ip:
+        enabled: true
+        member-list:
+          - 127.0.0.1:5701
+          - 127.0.0.1:5702
+          - 127.0.0.1:5703
+  queue:
+    bounded-queue:
+      max-size: 10
